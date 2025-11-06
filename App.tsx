@@ -9,10 +9,13 @@ import Education from './components/Education';
 import Community from './components/Community';
 import SecretChatbot from './components/SecretChatbot';
 import Notifications from './components/Notifications';
+import TreeButton from './components/ui/TreeButton';
+import MainChatbot from './components/MainChatbot';
 
 const App: React.FC = () => {
   const [activePage, setActivePage] = useState<Page>(Page.Weather);
-  const [isChatbotOpen, setIsChatbotOpen] = useState(false);
+  const [isSecretChatbotOpen, setIsSecretChatbotOpen] = useState(false);
+  const [isMainChatbotOpen, setIsMainChatbotOpen] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>(INITIAL_NOTIFICATIONS);
 
   // Easter egg logic for chatbot
@@ -53,7 +56,7 @@ const App: React.FC = () => {
     }
 
     if (logoClickCount.current >= 5) {
-      setIsChatbotOpen(true);
+      setIsSecretChatbotOpen(true);
       logoClickCount.current = 0;
     } else {
       logoClickTimer.current = window.setTimeout(() => {
@@ -95,7 +98,10 @@ const App: React.FC = () => {
           {renderContent}
         </main>
       </div>
-      <SecretChatbot isOpen={isChatbotOpen} onClose={() => setIsChatbotOpen(false)} />
+      <SecretChatbot isOpen={isSecretChatbotOpen} onClose={() => setIsSecretChatbotOpen(false)} />
+      
+      <TreeButton onClick={() => setIsMainChatbotOpen(true)} />
+      <MainChatbot isOpen={isMainChatbotOpen} onClose={() => setIsMainChatbotOpen(false)} />
     </div>
   );
 };
